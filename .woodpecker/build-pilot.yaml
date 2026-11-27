@@ -1,0 +1,10 @@
+# Isolated CI pilot; no deploy, no production secrets or host mounts.
+when:
+  - event: [push, manual]
+    branch: ci/woodpecker-build-pilot
+steps:
+  - name: build
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    commands:
+      - "dotnet restore BackendLoyalty.sln"
+      - "dotnet build BackendLoyalty.sln --configuration Release --no-restore"
