@@ -5,10 +5,31 @@ on:
     branches: [main]
   push:
     branches: [main, feat/bootstrap-dotnet-api]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      LOYALTY_TEST_POSTGRES: "Host=127.0.0.1;Port=5432;Database=postgres;Username=postgres;Password=postgres"
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -23,6 +44,9 @@ jobs:
 
       - name: Build
         run: dotnet build BackendLoyalty.sln --configuration Release --no-restore
+
+      - name: PostgreSQL reward redemption integration tests
+        run: dotnet test tests/BackendLoyalty.IntegrationTests/BackendLoyalty.IntegrationTests.csproj --configuration Release --no-build --logger "console;verbosity=normal"
 
       - name: Docker build
         run: docker build -t backend-loyalty:ci .
