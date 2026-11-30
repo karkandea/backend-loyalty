@@ -1,4 +1,4 @@
-# Hosted Buildkite CI. Build/test only; no image push and no deployment.
+# Buildkite Hosted Agents pilot. Build/test only; no image push or deployment.
 agents:
   queue: "linux-small"
 env:
