@@ -12,7 +12,7 @@ if ! command -v dotnet >/dev/null 2>&1 || ! dotnet --list-sdks | grep -Eq '^10\.
 fi
 
 dotnet --version | grep -Eq '^10\.'
-dotnet --info
+dotnet --list-sdks
 
 echo "=== RESTORE ==="
 dotnet restore BackendLoyalty.sln
