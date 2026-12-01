@@ -1,0 +1,11 @@
+# Buildkite Hosted Agents pilot. Build/test only; no image push or deployment.
+agents:
+  queue: "linux-small"
+env:
+  CI: "true"
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+steps:
+  - label: ":dotnet: Build and test Loyalty Backend"
+    command: "bash scripts/buildkite-hosted-ci.sh"
+    timeout_in_minutes: 25
